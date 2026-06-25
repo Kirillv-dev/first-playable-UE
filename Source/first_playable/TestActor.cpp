@@ -29,18 +29,33 @@ ATestActor::ATestActor()
 // Called when the game starts or when spawned
 void ATestActor::BeginPlay()
 {
-	Super::BeginPlay();		
+	Super::BeginPlay();	
+
+
+	// без задержки
+	// GetWorld()->GetTimerManager().SetTimer(MyRotationTimer, this, &ATestActor::Func_Rotation, 0.016f, true); // получение текущего уровня
+	GetWorld()->GetTimerManager().SetTimer(MyRotationTimer, this, &ATestActor::Func_Rotation, 0.016f, true, 3.f); // получение текущего уровня
+	// &ATestActor::Func_Rotation - это операция взятия адреса, в данном случае взятие адреса функции Func_Rotation
 	
-}
+} 
 
 // Called every frame
 void ATestActor::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	// Func_Rotation(DeltaTime);
 
 }
 
 void ATestActor::printSomething()
 {
+}
+
+void ATestActor::Func_Rotation()
+{
+	// Используем фиксированное значение для вращения
+	FRotator NewRotation = GetActorRotation();
+	NewRotation.Yaw += RotationSpeed * 0.016f; // ~60 FPS
+	SetActorRotation(NewRotation);
 }
 

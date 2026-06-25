@@ -40,6 +40,13 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Components")
 	USphereComponent* MyCollisionComponent;
+
+	FTimerHandle MyRotationTimer;
+	UPROPERTY(EditAnywhere, Category = "Rotation")
+	float RotationSpeed = 90.f;
+
+	UFUNCTION()
+	void Func_Rotation();
 };
 
 USTRUCT(BlueprintType)
